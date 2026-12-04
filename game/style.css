@@ -1,0 +1,64 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #04060d; height: 100%; }
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #dfe9f5; overflow: hidden; }
+#stage { position: relative; width: 1280px; height: 800px; margin: 0 auto; background: #04060d; }
+#game { display: block; width: 1280px; height: 800px; }
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#topbar {
+  position: absolute; top: 0; left: 0; right: 0; height: 46px;
+  display: flex; align-items: center; gap: 26px; padding: 0 18px;
+  background: linear-gradient(180deg, rgba(4, 8, 18, 0.92), rgba(4, 8, 18, 0.55) 80%, rgba(4, 8, 18, 0));
+  font-size: 13px; letter-spacing: 0.08em;
+}
+.label { color: #8fb4d8; font-weight: 600; margin-right: 8px; }
+.value { color: #f2f7ff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gauge { display: flex; align-items: center; }
+.gauge .bar { display: inline-block; width: 150px; height: 12px; border: 1px solid #4a6a8a; background: rgba(10, 20, 36, 0.9); }
+#fuelFill { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #ffb347, #ffd166); transition: width 0.15s linear; }
+#fuelFill.low { background: linear-gradient(90deg, #ff5a4e, #ff8a5c); }
+#navline {
+  position: absolute; top: 50px; left: 18px; font-size: 13px; color: #a8c8e8;
+  background: rgba(4, 10, 20, 0.72); padding: 5px 10px; border-left: 3px solid #4aa3ff;
+}
+#logPanel {
+  position: absolute; top: 96px; right: 14px; width: 288px;
+  background: rgba(4, 10, 20, 0.78); border: 1px solid rgba(90, 140, 190, 0.45);
+  padding: 10px 12px; font-size: 12.5px; line-height: 1.45;
+}
+#logTitle { color: #ffd166; font-weight: 700; letter-spacing: 0.12em; font-size: 11px; margin-bottom: 6px; }
+#logList { list-style: none; }
+#logList li { padding: 4px 0; border-top: 1px solid rgba(120, 160, 200, 0.18); color: #cfe2f5; }
+#logList li:first-child { border-top: none; }
+#logList li .t { color: #7fa8cc; margin-right: 6px; font-variant-numeric: tabular-nums; }
+#logList li.discovery { color: #ffe9a8; }
+#logList li.warn { color: #ffb0a0; }
+#banner {
+  position: absolute; top: 150px; left: 50%; transform: translateX(-50%);
+  font-size: 21px; font-weight: 700; letter-spacing: 0.14em; color: #ffe9a8;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9); opacity: 0; transition: opacity 0.25s;
+  text-align: center; white-space: nowrap;
+}
+#hint {
+  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+  font-size: 12.5px; color: #9dbcd8; background: rgba(4, 10, 20, 0.66); padding: 5px 12px; white-space: nowrap;
+}
+#titleScreen, #endScreen {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, rgba(10, 24, 48, 0.55), rgba(2, 4, 10, 0.88));
+}
+#endScreen { display: none; }
+.titleInner { text-align: center; max-width: 640px; padding: 24px; }
+.eyebrow { color: #8fb4d8; letter-spacing: 0.28em; font-size: 12px; margin-bottom: 10px; }
+.titleInner h1 { font-size: 64px; letter-spacing: 0.22em; color: #f2f7ff; text-shadow: 0 0 34px rgba(90, 160, 255, 0.55); }
+.subtitle { color: #ffd166; letter-spacing: 0.34em; font-size: 15px; margin: 6px 0 18px; }
+.brief { color: #cfe2f5; font-size: 15.5px; line-height: 1.6; margin-bottom: 22px; }
+.brief b { color: #ffe9a8; }
+button {
+  pointer-events: auto; cursor: pointer; font-size: 16px; letter-spacing: 0.18em; font-weight: 700;
+  color: #06121f; background: linear-gradient(180deg, #ffd166, #ffb347); border: none;
+  padding: 13px 34px; border-radius: 3px;
+}
+button:hover { filter: brightness(1.1); }
+.controls { margin-top: 18px; font-size: 12.5px; color: #9dbcd8; }
+#endText { color: #cfe2f5; font-size: 16px; line-height: 1.6; margin: 12px 0; }
+#endStats { color: #ffd166; font-size: 15px; letter-spacing: 0.08em; margin-bottom: 20px; }
