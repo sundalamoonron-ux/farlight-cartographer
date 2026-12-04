@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FARLIGHT — A Cartographer's Run</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <div id="hud">
+    <div id="topbar">
+      <div class="gauge" id="fuelGauge"><span class="label">FUEL</span><span class="bar"><span id="fuelFill"></span></span><span class="value" id="fuelValue">100</span></div>
+      <div class="stat"><span class="label">DATA</span><span class="value" id="dataValue">0</span></div>
+      <div class="stat"><span class="label">CHARTED</span><span class="value" id="chartValue">0 / 7</span></div>
+      <div class="stat"><span class="label">WINDOW</span><span class="value" id="clockValue">12:00</span></div>
+    </div>
+    <div id="navline"><span id="navText">No nav marker — click a planet to plot a course.</span></div>
+    <div id="logPanel">
+      <div id="logTitle">SHIP'S LOG — KESTREL</div>
+      <ul id="logList"></ul>
+    </div>
+    <div id="banner"></div>
+    <div id="hint">W thrust &nbsp;·&nbsp; A/D turn &nbsp;·&nbsp; S brake &nbsp;·&nbsp; E scan &nbsp;·&nbsp; click a planet to navigate &nbsp;·&nbsp; M sound</div>
+  </div>
+  <div id="titleScreen">
+    <div class="titleInner">
+      <div class="eyebrow">VERIDIAN REACH · SURVEY WINDOW 12:00</div>
+      <h1>FARLIGHT</h1>
+      <div class="subtitle">A Cartographer's Run</div>
+      <p class="brief">Pilot the survey skiff <b>Kestrel</b>. Chart all seven worlds of the Reach, log what you find, and return to the Farlight Relay before the window closes. Thrust burns fuel — scoop the giant Ember, or trade data for fuel at the relay.</p>
+      <button id="startBtn">BEGIN SURVEY</button>
+      <div class="controls">W thrust · A/D turn · S brake · E scan · click a planet to navigate · M sound</div>
+    </div>
+  </div>
+  <div id="endScreen">
+    <div class="titleInner">
+      <h1 id="endTitle">SURVEY COMPLETE</h1>
+      <p id="endText"></p>
+      <div id="endStats"></div>
+      <button id="restartBtn">FLY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
